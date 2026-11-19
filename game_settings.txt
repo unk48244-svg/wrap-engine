@@ -1,0 +1,12 @@
+texture=snow
+rotateCube=0
+cameraFov=60
+environmentIntensity=0.08
+lightIntensity=0.35
+lightColor=1 0.95 0.85
+lightDirection=-0.5 -1 -0.3
+pointEnabled=1
+pointColor=1 0.95 0.85
+pointIntensity=1
+pointRadius=10
+pointPosition=0 3 0
