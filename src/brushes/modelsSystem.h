@@ -102,6 +102,7 @@ inline Mesh loadModel(const std::string& filepath) {
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(ModelVertex), (void*)offsetof(ModelVertex, color));
 
     // location = 2: texCoord
+    //FIXME: texture tiling or coords is wrong
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(ModelVertex), (void*)offsetof(ModelVertex, texCoord));
 
