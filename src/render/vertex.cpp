@@ -3,17 +3,17 @@
 #include <fstream>
 #include <sstream>
 
-// Функция проверки пересечения двух прямоугольников (AABB)
-bool CheckCollisionAABB(const Box& a, const Box& b) {
-    // Пересечение по оси X
-    bool collisionX = a.x + a.width >= b.x && b.x + b.width >= a.x;
-    
-    // Пересечение по оси Y
-    bool collisionY = a.y + a.height >= b.y && b.y + b.height >= a.y;
-    
-    // Коллизия есть, если есть пересечение и по X, и по Y
-    return collisionX && collisionY;
-}
+// Вершины куба: позиция (3), цвет (3), текстурные координаты (2)
+float verticesArray[64] = {
+    -0.5f, -0.5f,  0.5f,   1.0f, 1.0f, 1.0f,   0.0f, 0.0f,  // 0
+     0.5f, -0.5f,  0.5f,   1.0f, 1.0f, 1.0f,   1.0f, 0.0f,  // 1
+     0.5f,  0.5f,  0.5f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f,  // 2
+    -0.5f,  0.5f,  0.5f,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f,  // 3
+    -0.5f, -0.5f, -0.5f,   1.0f, 1.0f, 1.0f,   1.0f, 0.0f,  // 4
+     0.5f, -0.5f, -0.5f,   1.0f, 1.0f, 1.0f,   0.0f, 0.0f,  // 5
+     0.5f,  0.5f, -0.5f,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f,  // 6
+    -0.5f,  0.5f, -0.5f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f   // 7
+};
 
 void vertices(unsigned int& VAO, unsigned int& VBO, unsigned int& EBO) {
     unsigned int indices[] = {

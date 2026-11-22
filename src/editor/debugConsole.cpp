@@ -1,4 +1,4 @@
-#include "imgui_console.h"
+#include "debugConsole.h"
 #include "imgui.h"
 #include <cstdarg>
 #include <cstdio>

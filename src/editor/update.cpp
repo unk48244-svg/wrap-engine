@@ -1,4 +1,4 @@
-#include "render/modelsSystem.h"
+#include "brushes/modelsSystem.h"
 
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
@@ -8,7 +8,7 @@
 #include "render/textures.h"
 #include "lightning/env_light.h"
 #include "lightning/pnt_light.h"
-#include "imgui_console.h"
+#include "debugConsole.h"
 
 #include <string>
 
