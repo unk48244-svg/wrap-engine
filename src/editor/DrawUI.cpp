@@ -1,5 +1,8 @@
 #include "render/modelsSystem.h"
 
+#include "debugConsole.h"
+extern Console g_Console;
+
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
@@ -47,27 +50,6 @@ void InitTextEditor()
         TextEditor::LanguageDefinition::CPlusPlus();
 
     g_ScriptEditor.SetLanguageDefinition(language);
-
-    g_ScriptEditor.SetText(
-        "// JavaScript Example\n"
-        "\n"
-        "let rotation = 0;\n"
-        "let speed = 2.0;\n"
-        "\n"
-        "function Start() {\n"
-        "    console.log(\"Engine started!\");\n"
-        "}\n"
-        "\n"
-        "function Update(deltaTime) {\n"
-        "    rotation += speed * deltaTime;\n"
-        "\n"
-        "    if (rotation >= 360) {\n"
-        "        rotation = 0;\n"
-        "    }\n"
-        "}\n"
-        "\n"
-        "Start();\n"
-    );
 }
 
 void InitUserInterface(GLFWwindow* window)
@@ -88,6 +70,7 @@ void Start()
 {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
+    g_Console.Draw();
     ImGui::NewFrame();
 
     // SETTINGS WINDOW

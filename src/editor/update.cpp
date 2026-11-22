@@ -8,6 +8,7 @@
 #include "render/textures.h"
 #include "lightning/env_light.h"
 #include "lightning/pnt_light.h"
+#include "imgui_console.h"
 
 #include <string>
 
@@ -27,6 +28,9 @@ extern glm::vec3 g_ModelPosition;
 extern float g_ModelScale;
 extern Mesh g_CustomModel;
 extern bool g_ShowCustomModel;
+
+// Консоль (g_Console.Draw() вызывается внутри Start() в DrawUI.cpp)
+Console g_Console;
 
 void processInput(GLFWwindow* window);
 void Start();
@@ -55,6 +59,12 @@ void runRenderLoop(
     GLint lightColorLoc = glGetUniformLocation(shaderProgram, "lightColor");
     GLint lightIntensityLoc = glGetUniformLocation(shaderProgram, "lightIntensity");
     GLint texLoc = glGetUniformLocation(shaderProgram, "ourTexture");
+
+    // Команды консоли
+    g_Console.commands["rotate"] = [](Console& c, const Console::Args&) {
+        g_RotateCube = !g_RotateCube;
+        c.Log("rotate: %s", g_RotateCube ? "on" : "off");
+    };
 
     // Позиции кубов
     glm::vec3 cubePositions[] = {
