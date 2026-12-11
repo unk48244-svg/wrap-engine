@@ -28,7 +28,7 @@ void loadTexture(unsigned int& texture) {
     texture = textures::getInstance().getTexture("lol"); 
 }
 
-void DrawPlane(GLFWwindow* w, int width, int height) {
+void DrawMap(GLFWwindow* w, int width, int height) {
     unsigned int VAO = 0, VBO = 0, EBO = 0;
     unsigned int texture = 0, shaderProgram = 0;
 

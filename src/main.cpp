@@ -60,7 +60,7 @@ int main() {
     glfwSetFramebufferSizeCallback(w, framebuffer_size_callback);
 
     InitUserInterface(w);
-    DrawPlane(w, SCR_WIDTH, SCR_HEIGHT);
+    DrawMap(w, SCR_WIDTH, SCR_HEIGHT);
     ShutdownUserInterface();
 
     textures::getInstance().cleanup();
